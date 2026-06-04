@@ -1,0 +1,60 @@
+<section id="contact" class="section contact">
+  <div class="container">
+    <header class="section-head" appRevealOnScroll>
+      <p class="section-label">Kontak</p>
+      <h2 class="section-title">Mari Berkolaborasi</h2>
+      <p class="section-desc">
+        Tertarik untuk project, freelance, atau diskusi teknis? Kirim pesan melalui form di bawah.
+      </p>
+    </header>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        @for (link of contactLinks; track link.label) {
+          <a class="contact-item glass-card" [href]="link.href" target="_blank" rel="noopener noreferrer" appRevealOnScroll>
+            <span class="contact-icon" [attr.data-icon]="link.icon"></span>
+            <div>
+              <p class="contact-label">{{ link.label }}</p>
+              <p class="contact-value">{{ link.value }}</p>
+            </div>
+          </a>
+        }
+
+        <div class="availability glass-card" appRevealOnScroll>
+          <p class="contact-label">Jam respon</p>
+          <p class="contact-value">Senin — Jumat, 09:00 — 18:00 WIB</p>
+        </div>
+      </div>
+
+      <form class="contact-form glass-card" [formGroup]="form" (ngSubmit)="submit()" appRevealOnScroll novalidate>
+        <div class="field">
+          <label for="name">Nama</label>
+          <input id="name" type="text" formControlName="name" placeholder="Masukkan nama Anda" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <span class="error">Nama wajib diisi (min. 2 karakter).</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="message">Pesan</label>
+          <textarea id="message" rows="5" formControlName="message" placeholder="Tuliskan pesan Anda..."></textarea>
+          @if (form.controls.message.touched && form.controls.message.invalid) {
+            <span class="error">Pesan wajib diisi (min. 10 karakter).</span>
+          }
+        </div>
+
+        <button class="btn btn-primary submit-btn" type="submit" [disabled]="submitting()">
+          @if (submitting()) {
+            Mengirim...
+          } @else {
+            Kirim Pesan
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" [class.show]="toastVisible()" role="status" aria-live="polite">
+    {{ toastMessage() }}
+  </div>
+</section>

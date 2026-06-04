@@ -1,0 +1,36 @@
+<header class="navbar" [class.scrolled]="scrolled()">
+  <div class="navbar-inner container">
+    <button type="button" class="brand" (click)="scrollTo('hero')" aria-label="Ke beranda">
+      <span class="brand-mark">TW</span>
+      <span class="brand-text">{{ profile.shortName }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Buka menu navigasi"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-icon" [class.open]="menuOpen()"></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen()" aria-label="Navigasi utama">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeSection() === item.id"
+          (click)="scrollTo(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+      <button type="button" class="btn btn-primary nav-cta" (click)="scrollTo('contact')">
+        Hubungi
+      </button>
+    </nav>
+  </div>
+
+  <div class="nav-overlay" [class.visible]="menuOpen()" (click)="closeMenu()"></div>
+</header>

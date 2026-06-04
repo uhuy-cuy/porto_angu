@@ -1,0 +1,29 @@
+<section id="experience" class="section experience">
+  <div class="container">
+    <header class="section-head" appRevealOnScroll>
+      <p class="section-label">Karier</p>
+      <h2 class="section-title">Pengalaman</h2>
+      <p class="section-desc">Perjalanan profesional dari kuliah informatika hingga pengembang web perusahaan.</p>
+    </header>
+
+    <div class="timeline">
+      @for (item of experiences; track item.title + item.period; let i = $index) {
+        <article
+          class="timeline-item glass-card"
+          appRevealOnScroll
+          [class.current]="item.current"
+        >
+          <div class="timeline-marker" [class.live]="item.current"></div>
+          <p class="timeline-date">{{ item.period }}</p>
+          <h3 class="timeline-title">{{ item.title }}</h3>
+          <p class="timeline-company">{{ item.company }}</p>
+          <ul>
+            @for (desc of item.descriptions; track desc) {
+              <li>{{ desc }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

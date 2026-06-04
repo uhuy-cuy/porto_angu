@@ -1,0 +1,20 @@
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">TW</span>
+      <p>{{ profile.name }}</p>
+    </div>
+
+    <div class="footer-socials">
+      @for (link of socialLinks; track link.href) {
+        <a [href]="link.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="link.label">
+          {{ link.label }}
+        </a>
+      }
+    </div>
+  </div>
+
+  <p class="footer-copy container">
+    &copy; {{ year }} {{ profile.name }} · Dibangun dengan Angular
+  </p>
+</footer>

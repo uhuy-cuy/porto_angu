@@ -1,0 +1,43 @@
+<section id="hero" class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-badge" appRevealOnScroll>
+      <span class="dot"></span>
+      {{ profile.role }} · {{ profile.education }}
+    </div>
+
+    <h1 class="hero-title" appRevealOnScroll>
+      Halo, saya <span class="gradient-text">{{ profile.name }}</span>
+    </h1>
+
+    <p class="hero-tagline" appRevealOnScroll>
+      {{ profile.tagline }}
+    </p>
+
+    <p class="hero-desc" appRevealOnScroll>
+      Spesialis pengembangan web modern dengan <strong>Angular</strong> di frontend dan integrasi
+      backend yang solid untuk sistem bisnis yang andal.
+    </p>
+
+    <div class="hero-actions" appRevealOnScroll>
+      <a class="btn btn-primary" href="#experience">Lihat pengalaman</a>
+      <a class="btn btn-ghost" href="#contact">Hubungi saya</a>
+    </div>
+
+    <ul class="hero-stats" appRevealOnScroll>
+      @for (item of profile.highlights; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
